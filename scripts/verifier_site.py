@@ -27,8 +27,9 @@ ESSENTIELS = [
     "lexique/index.html",
     "chants/index.html",
     "premiere-fois-au-virage/index.html",
+    "rouge-et-bleu/index.html",
+    "assets/js/rouge-et-bleu.js",
     "plus-ou-moins/index.html",
-    "assets/js/plus-ou-moins.js",
     "assets/partage/vu-dauteuil.png",
     "favicon.ico",
     "assets/icones/favicon.svg",
@@ -43,7 +44,7 @@ MENU = [
     "/lexique/",
     "/chants/",
     "/premiere-fois-au-virage/",
-    "/plus-ou-moins/",
+    "/rouge-et-bleu/",
 ]
 
 
@@ -79,44 +80,48 @@ def valeur_du_jeu(v):
 
 
 def verifier_jeu(page: str) -> list[str]:
-    """Chaque partie du jeu doit avoir 10 duels, chacun avec un gagnant."""
+    """La banque de duels de Rouge et Bleu : chaque duel doit avoir un gagnant."""
     m = re.search(r'<script type="application/json" id="pom-donnees">(.*?)</script>', page, flags=re.S)
     if not m:
-        return ["Données du jeu absentes de /plus-ou-moins/"]
+        return ["Données du jeu absentes de /rouge-et-bleu/"]
     try:
-        donnees = json.loads(m.group(1))
+        donnees = json.loads(m.group(1)) or {}
     except ValueError as e:
         return [f"Données du jeu illisibles : {e}"]
-    erreurs, dates = [], []
-    parties = (donnees or {}).get("parties") or []
-    for n, p in enumerate(parties, 1):
-        date = str(p.get("date") or "")[:10]
-        nom = f"partie du {date}" if date else f"partie n°{n}"
-        if not re.match(r"^\d{4}-\d{2}-\d{2}$", date):
-            erreurs.append(f"Jeu, {nom} : date de mise en ligne manquante ou illisible")
-        elif date in dates:
-            erreurs.append(f"Jeu : deux parties à la même date ({date})")
-        dates.append(date)
-        duels = p.get("duels") or []
-        if len(duels) != 10:
-            erreurs.append(f"Jeu, {nom} : {len(duels)} duel(s) au lieu de 10")
-        for i, d in enumerate(duels, 1):
-            ou = f"Jeu, {nom}, duel {i}"
-            for champ, libelle in (("question", "Question"), ("a_nom", "Choix de gauche : nom"), ("b_nom", "Choix de droite : nom")):
-                if not str(d.get(champ) or "").strip():
-                    erreurs.append(f"{ou} : le champ « {libelle} » est vide")
-            a, b = valeur_du_jeu(d.get("a_valeur")), valeur_du_jeu(d.get("b_valeur"))
-            if a is None or b is None:
-                erreurs.append(f"{ou} : valeur illisible (écris un nombre, ou une date AAAA-MM-JJ)")
-            elif a[0] != b[0]:
-                erreurs.append(f"{ou} : une valeur est une date et l'autre un nombre")
-            elif a[1] == b[1]:
-                erreurs.append(f"{ou} : les deux valeurs sont égales, il n'y a pas de gagnant")
-            if str(d.get("sens") or "") not in ("plus grand", "plus petit"):
-                erreurs.append(f"{ou} : « Qui gagne ? » doit valoir « plus grand » ou « plus petit »")
-    print(f"Jeu : {len(parties)} partie(s) · " + " · ".join(dates))
+    erreurs = []
+    lancement = str(donnees.get("lancement") or "")[:10]
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", lancement):
+        erreurs.append("Jeu : le premier jour du jeu (« lancement ») est manquant ou illisible")
+    duels = donnees.get("duels") or []
+    if len(duels) < 10:
+        erreurs.append(f"Jeu : la banque ne compte que {len(duels)} duel(s), il en faut au moins 10")
+    vus = {}
+    for i, d in enumerate(duels, 1):
+        ou = f"Jeu, duel n°{i} ({str(d.get('question') or '').strip()[:50] or 'sans question'})"
+        for champ, libelle in (("question", "Question"), ("a_nom", "Choix de gauche : nom"), ("b_nom", "Choix de droite : nom")):
+            if not str(d.get(champ) or "").strip():
+                erreurs.append(f"{ou} : le champ « {libelle} » est vide")
+        a, b = valeur_du_jeu(d.get("a_valeur")), valeur_du_jeu(d.get("b_valeur"))
+        if a is None or b is None:
+            erreurs.append(f"{ou} : valeur illisible (écris un nombre, ou une date AAAA-MM-JJ)")
+        elif a[0] != b[0]:
+            erreurs.append(f"{ou} : une valeur est une date et l'autre un nombre")
+        elif a[1] == b[1]:
+            erreurs.append(f"{ou} : les deux valeurs sont égales, il n'y a pas de gagnant")
+        if str(d.get("sens") or "") not in ("plus grand", "plus petit"):
+            erreurs.append(f"{ou} : « Qui gagne ? » doit valoir « plus grand » ou « plus petit »")
+        cle = "|".join(str(d.get(k) or "").strip() for k in ("categorie", "question", "a_nom", "b_nom"))
+        if cle in vus:
+            erreurs.append(f"{ou} : doublon du duel n°{vus[cle]}")
+        vus.setdefault(cle, i)
+    pieges = sum(1 for d in duels if d.get("piege") in (True, "true"))
+    jours = len(duels) // 10
+    print(f"Jeu : {len(duels)} duels, dont {pieges} pièges · premier jour {lancement} · environ {jours} jours avant que la banque recommence")
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", lancement) and jours:
+        fin_banque = datetime.date.fromisoformat(lancement) + datetime.timedelta(days=jours - 1)
+        reste = (fin_banque - datetime.date.today()).days
+        print(f"Jeu : duels inédits jusqu'au {fin_banque.isoformat()} environ" + (f" — attention, plus que {reste} jour(s) : ajoute des duels" if reste < 7 else ""))
     return erreurs
-
 
 def main() -> int:
     erreurs = []
@@ -175,7 +180,7 @@ def main() -> int:
         ancres = re.findall(r'<article class="chant" id="([^"]+)"', texte(chants))
         print(f"Chants : {len(ancres)} chants ·", " ".join(ancres))
 
-    jeu = SITE / "plus-ou-moins" / "index.html"
+    jeu = SITE / "rouge-et-bleu" / "index.html"
     if jeu.is_file():
         erreurs.extend(verifier_jeu(texte(jeu)))
 
