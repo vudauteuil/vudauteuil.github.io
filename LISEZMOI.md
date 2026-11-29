@@ -73,7 +73,7 @@ Dans **Pages fixes** : complète **À propos** et **Mentions légales** (les pas
 
 **Faire un lien vers le lexique dans une brève** : sélectionne le mot dans le texte, clique sur le bouton lien et colle l'adresse `/lexique/#` suivie du mot, en minuscules, sans accent et avec des tirets à la place des espaces. Exemples : `/lexique/#craquage`, `/lexique/#deplacement`, `/lexique/#douzieme-homme`.
 
-**Les pages du menu** : chaque rubrique a sa propre page : /breves/, /epopee/, /barometre/, /tifos/, /lexique/, /chants/, /premiere-fois-au-virage/ et /plus-ou-moins/. L'accueil n'en montre qu'un extrait, avec un lien vers la page complète. Tout se met à jour tout seul à partir de Pages CMS.
+**Les pages du menu** : chaque rubrique a sa propre page : /breves/, /epopee/, /barometre/, /tifos/, /lexique/, /chants/, /premiere-fois-au-virage/ et /rouge-et-bleu/. L'accueil n'en montre qu'un extrait, avec un lien vers la page complète. Tout se met à jour tout seul à partir de Pages CMS.
 
 **Le baromètre** (/barometre/) se calcule tout seul à partir des notes de chaque brève. Écris toujours le nom de l'homme du soir de la même façon, sinon il compte pour deux joueurs. La saison suivie est celle indiquée dans **L'épopée**.
 
@@ -83,15 +83,18 @@ Dans **Pages fixes** : complète **À propos** et **Mentions légales** (les pas
 
 **Ajouter un chant** : dans **Les chants**, ajoute une fiche (nom, air d'origine, quand on le chante, son histoire). Raconte le chant avec tes mots, sans recopier les paroles. Le carnet complet est sur la page /chants/ ; l'accueil montre les trois premiers chants. Chaque chant a sa propre adresse, comme les mots du lexique : `/chants/#o-ville-lumiere`, `/chants/#tous-ensemble-on-chantera`.
 
-**Le jeu Plus ou moins** (/plus-ou-moins/) : dans **Le jeu : Plus ou moins**, chaque fiche est une partie de 10 duels, avec sa date de mise en ligne. La partie s'ouvre toute seule ce jour-là, la même pour tout le monde ; les anciennes restent jouables en bas de la page. Pour chaque duel :
+**Le jeu Rouge et Bleu** (/rouge-et-bleu/) : un jeu quotidien. Chaque jour à minuit, le site tire 10 duels dans la banque, les mêmes pour tout le monde : 2 records du club, 2 records de joueur, 2 histoire, 2 économie, 1 identité, 1 fun fact, et un piège en dernier. Une fois la partie finie, la mort subite enchaîne les duels déjà parus jusqu'à la première erreur. La banque se gère dans **Le jeu : Rouge et Bleu** :
 
+- **Ajoute toujours les nouveaux duels à la fin de la liste.** Le site les prend dans l'ordre, sans répétition tant qu'il en reste. Ne réordonne pas et ne supprime pas les anciens : ça changerait les parties déjà jouées.
+- **Dix duels par jour**, donc environ 70 par semaine. Garde à peu près cette répartition : 2 records du club, 2 records de joueur, 2 histoire, 2 économie, 1 identité et 1 fun fact pour 1 piège.
+- **Piège** : coche la case pour un duel à l'écart serré ou à la réponse qui surprend. Il en faut un par jour.
 - **Qui gagne ?** : « plus grand » si le plus grand nombre l'emporte, « plus petit » pour le plus petit nombre ou la date la plus ancienne.
 - **Valeur** : un nombre (`200`, `836,1`) ou une date au format `1982-05-15`. Les deux valeurs doivent être différentes, sinon il n'y a pas de gagnant et la mise en ligne s'arrête avec un message qui dit quel duel corriger.
 - **Texte affiché** (facultatif) : ce que voit le joueur à la place de la valeur, par exemple `6-0` ou `mai 1982`.
-- **Le 10e duel est le piège** : choisis un écart serré ou une réponse qui surprend.
 - **Une source par duel**, avec son lien. Pour un palmarès qui bouge encore (titres, matchs d'un joueur en activité), écris la date dans l'unité : « titres, au 28 novembre 2026 ».
+- **Le premier jour du jeu** ne se change pas : les numéros des jours et les parties déjà jouées en dépendent.
 
-Pour tester une partie sans garder ton score, ouvre `/plus-ou-moins/?test` : un lien « Effacer ma partie » apparaît en bas du jeu.
+Quand la banque est vidée, elle recommence au début : le jeu ne s'arrête jamais, mais les duels reviennent. Pour savoir jusqu'à quand tu as des duels inédits, ouvre `/rouge-et-bleu/?test` : la date s'affiche en bas du jeu, avec un lien « Effacer ma partie du jour » pour rejouer pendant tes essais.
 
 **L'icône du site** (« Vd'A », l'apostrophe en bande Hechter) s'affiche dans les onglets, les favoris et les résultats Google. Ses fichiers sont `favicon.ico` et le dossier `assets/icones/` : n'en change pas les noms, Google les retient. Après un changement, Google met de quelques jours à quelques semaines à afficher la nouvelle icône.
 
