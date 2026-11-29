@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Rouge et Bleu
-description: "Le jeu quotidien de Vu d'Auteuil : chaque jour, dix duels sur l'histoire du PSG, ses records, son identité et ses chiffres. Choisis le bon côté, mise si tu es sûr de toi, et partage ton score."
+description: "Le jeu quotidien de Vu d'Auteuil : chaque jour, dix duels sur l'histoire du PSG, ses records, son identité et ses chiffres. Choisis le bon côté et partage ton score."
 permalink: /rouge-et-bleu/
 ---
 {%- comment -%}
@@ -30,10 +30,6 @@ permalink: /rouge-et-bleu/
           <span class="pom-compteur" id="pom-compteur"></span>
         </div>
         <h2 class="pom-question" id="pom-question"></h2>
-        <button class="pom-sur" id="pom-sur" type="button" aria-pressed="false">
-          <span class="pom-interrupteur" aria-hidden="true"></span>
-          <span><span class="pom-sur-texte">Je suis sûr</span><span class="pom-sur-detail">+2 si juste, −2 si faux</span></span>
-        </button>
         <div class="pom-arene" id="pom-arene">
           <button class="pom-cote" id="pom-cote-a" type="button">
             <span class="pom-nom" id="pom-nom-a"></span>
@@ -86,7 +82,7 @@ permalink: /rouge-et-bleu/
 
 
       <div class="pom-regles">
-        <p>Dix duels par jour, les mêmes pour tout le monde, renouvelés à minuit. Le dernier est le piège. 1 point par bonne réponse, ou 2 avec « Je suis sûr », mais −2 si tu te trompes. Score sur 20.</p>
+        <p>Dix duels par jour, les mêmes pour tout le monde, renouvelés à minuit. Le dernier est le piège. 1 point par bonne réponse : score sur 10.</p>
         <p>Une fois la partie finie, la mort subite enchaîne les duels déjà parus jusqu'à la première erreur ; ceux que tu as ratés y reviennent dès le lendemain. Tes parties restent dans ton navigateur : rien n'est envoyé. Chaque chiffre est sourcé, et les palmarès qui évoluent encore sont datés.</p>
         <p class="pom-reserve" id="pom-reserve" hidden></p>
         <button class="pom-lien" id="pom-effacer" type="button" hidden>Effacer ma partie du jour (pour tester)</button>

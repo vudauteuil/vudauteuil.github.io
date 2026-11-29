@@ -7,7 +7,7 @@
  * 2 records du club, 2 records de joueur, 2 histoire, 2 économie, 1 identité,
  * 1 fun fact, et un piège en dernier. Les duels sont pris dans l'ordre de la
  * banque, sans répétition tant qu'il en reste ; ensuite, la banque recommence.
- * 1 point par bonne réponse ; avec « Je suis sûr », +2 si juste et −2 si faux.
+ * 1 point par bonne réponse, score sur 10.
  * Après la partie, la mort subite enchaîne les duels déjà parus jusqu'à la
  * première erreur. Tout reste dans le navigateur du joueur (rien n'est envoyé).
  */
@@ -175,7 +175,7 @@
     return t.finDuPremierTour === null ? t.length : t.finDuPremierTour;
   }
 
-  function points(r) { return r.sur ? (r.ok ? 2 : -2) : (r.ok ? 1 : 0); }
+  function points(r) { return r && r.ok ? 1 : 0; }
   function total(reponses) { return reponses.reduce(function (s, r) { return s + (r ? points(r) : 0); }, 0); }
   function score(reponses) { return Math.max(0, total(reponses)); }
   function signe(p) { return p > 0 ? "+" + p : (p < 0 ? "−" + Math.abs(p) : "0"); }
@@ -190,7 +190,7 @@
     return NOTES[0];
   }
 
-  function emoji(r) { return r.ok ? (r.sur ? "🌟" : "🟦") : (r.sur ? "🟥" : "⬜"); }
+  function emoji(r) { return r.ok ? "🟦" : "🟥"; }
   function partageDuJour(numero, reponses, max, adresse) {
     return "Rouge et Bleu · Vu d'Auteuil\nJour n°" + numero + " : " + score(reponses) + "/" + max + "\n" + reponses.map(emoji).join("") + "\n" + adresse;
   }
@@ -305,7 +305,7 @@
         garde = null;
       }
       var reponses = garde && Array.isArray(garde.reponses) ? garde.reponses.slice(0, duels.length) : [];
-      E = { mode: "jour", cle: cle, numero: n, duels: duels, i: reponses.length, reponses: reponses, revele: false, sur: false,
+      E = { mode: "jour", cle: cle, numero: n, duels: duels, i: reponses.length, reponses: reponses, revele: false,
             fini: !!(garde && garde.fini) || reponses.length >= duels.length };
       afficher();
     }
@@ -364,7 +364,7 @@
       if (E.mode !== "jour") return;
       E.duels.forEach(function (d, k) {
         var r = E.reponses[k];
-        barre.appendChild(el("span", "pom-pas" + (r ? (r.ok ? " pom-pas--juste" : " pom-pas--faux") + (r.sur ? " pom-pas--sur" : "") : (k === E.i ? " pom-pas--ici" : ""))));
+        barre.appendChild(el("span", "pom-pas" + (r ? (r.ok ? " pom-pas--juste" : " pom-pas--faux") : (k === E.i ? " pom-pas--ici" : ""))));
       });
     }
 
@@ -389,13 +389,6 @@
         ? (E.i + 1) + " / " + E.duels.length + " · " + signe(total(E.reponses.slice(0, E.revele ? E.i + 1 : E.i))).replace("+", "") + " pts"
         : "D'affilée : " + E.suite + " · Record : " + Math.max(memo.record || 0, E.suite);
       $("pom-question").textContent = d.question;
-
-      var bouton = $("pom-sur");
-      var surActif = r ? !!r.sur : !!E.sur;
-      bouton.hidden = !jour;
-      bouton.disabled = !!r;
-      bouton.setAttribute("aria-pressed", String(surActif));
-      $("pom-arene").classList.toggle("pom-arene--mise", jour && surActif && !r);
 
       ["a", "b"].forEach(function (k) {
         var cote = d[k], btn = $("pom-cote-" + k);
@@ -441,13 +434,12 @@
         v.appendChild(el("p", "pom-aide", !jour
           ? "Mort subite : enchaîne les bonnes réponses, la première erreur met fin à la série. Les duels ratés reviennent ici en révision, à partir du lendemain."
           : (piege ? "Dernier duel, et c'est le piège. Méfie-toi de ta première intuition."
-            : (E.i === 0 ? "Choisis le bon côté. Sûr de toi ? Active « Je suis sûr » avant de choisir : la réponse compte double, dans les deux sens."
-              : "Choisis le bon côté. Avec « Je suis sûr », c'est +2 si juste et −2 si faux."))));
-        v.appendChild(el("p", "pom-clavier", jour ? "Au clavier : ← et → pour choisir, S pour « Je suis sûr »." : "Au clavier : ← et → pour choisir."));
+            : (E.i === 0 ? "Choisis le bon côté : 1 point par bonne réponse. Le dernier duel est le piège." : "Choisis le bon côté."))));
+        v.appendChild(el("p", "pom-clavier", "Au clavier : ← et → pour choisir."));
         return;
       }
       var titre;
-      if (jour) titre = r.ok ? (r.sur ? "Sûr et juste : +2." : "Bien vu : +1.") : (r.sur ? "Raté alors que tu étais sûr : −2. C'était " + d[g].nom + "." : "Raté. C'était " + d[g].nom + ".");
+      if (jour) titre = r.ok ? "Bien vu : +1." : "Raté. C'était " + d[g].nom + ".";
       else titre = r.ok ? "Bien vu. " + E.suite + " d'affilée." : "Raté. C'était " + d[g].nom + ". Mort subite.";
       v.appendChild(el("p", "pom-verdict-titre " + (r.ok ? "pom-juste" : "pom-faux"), titre));
       if (d.anecdote) v.appendChild(el("p", "pom-anecdote", d.anecdote));
@@ -473,22 +465,13 @@
       v.appendChild(actions);
     }
 
-    function basculerSur() {
-      if (!E || E.mode !== "jour" || E.revele || E.fini) return;
-      E.sur = !E.sur;
-      $("pom-sur").setAttribute("aria-pressed", String(E.sur));
-      $("pom-arene").classList.toggle("pom-arene--mise", E.sur);
-    }
-
     function choisir(k) {
       if (!E || E.fini || E.revele || $("pom-jeu").hidden) return;
       var d = E.duels[E.i];
       var ok = k === gagnant(d);
       var r = { id: d.id, choix: k, ok: ok };
-      if (E.mode === "jour") r.sur = !!E.sur;
       E.reponses[E.i] = r;
       E.revele = true;
-      E.sur = false;
       if (!ok) memo.revoir[d.id] = decaler(aujourdhui(), 1);
       else if (memo.revoir[d.id]) delete memo.revoir[d.id];
       if (E.mode === "jour") enregistrerJour(false);
@@ -512,7 +495,6 @@
       }
       E.i++;
       E.revele = false;
-      E.sur = false;
       if (E.i >= E.duels.length) { finirJour(); return; }
       afficherDuel(false);
       haut();
@@ -535,7 +517,7 @@
     function lancerMortSubite() {
       var res = reserveDuJour();
       if (!res.duels.length) return;
-      E = { mode: "mort", duels: res.duels, revisions: res.revisions, i: 0, reponses: [], revele: false, fini: false, suite: 0, sur: false };
+      E = { mode: "mort", duels: res.duels, revisions: res.revisions, i: 0, reponses: [], revele: false, fini: false, suite: 0 };
       afficherDuel(false);
       haut();
     }
@@ -566,7 +548,7 @@
         sous.className = "pom-fin-sous" + (E.nouveauRecord ? " pom-juste" : "");
         sous.textContent = E.nouveauRecord ? "Nouveau record !" : "Ton record : " + Math.max(memo.record || 0, E.suite);
       } else {
-        var s = score(E.reponses), max = E.duels.length * 2;
+        var s = score(E.reponses), max = E.duels.length;
         $("pom-fin-libelle").textContent = "Jour n°" + E.numero;
         tableau($("pom-score"), s + "/" + max, { anime: anime, libelle: s + " sur " + max });
         $("pom-note").textContent = note(s, max);
@@ -575,7 +557,7 @@
       var carres = $("pom-carres");
       carres.innerHTML = "";
       carres.hidden = mort;
-      if (!mort) E.reponses.forEach(function (r) { carres.appendChild(el("span", "pom-carre " + (r.ok ? "pom-carre--juste" : "pom-carre--faux") + (r.sur ? " pom-carre--sur" : ""))); });
+      if (!mort) E.reponses.forEach(function (r) { carres.appendChild(el("span", "pom-carre " + (r.ok ? "pom-carre--juste" : "pom-carre--faux"))); });
 
       var liste = $("pom-recap");
       liste.innerHTML = "";
@@ -584,7 +566,7 @@
         if (!d) return;
         var g = gagnant(d), l = g === "a" ? "b" : "a";
         var li = el("li");
-        li.appendChild(el("span", "pom-pastille " + (r.ok ? "pom-pastille--juste" : "pom-pastille--faux") + (r.sur ? " pom-pastille--sur" : ""), r.ok ? "✓" : "✗"));
+        li.appendChild(el("span", "pom-pastille " + (r.ok ? "pom-pastille--juste" : "pom-pastille--faux"), r.ok ? "✓" : "✗"));
         var corps = el("div");
         var libelle = d.categorie + (!mort && k === E.duels.length - 1 ? " · Le piège" : "") + (mort && E.revisions.indexOf(d.id) >= 0 ? " · Révision" : "");
         corps.appendChild(el("p", "pom-recap-question", libelle + " · " + d.question));
@@ -647,7 +629,7 @@
     function partager() {
       var t = E.mode === "mort"
         ? partageMortSubite(E.suite, Math.max(memo.record || 0, E.suite), adresse)
-        : partageDuJour(E.numero, E.reponses, E.duels.length * 2, adresse);
+        : partageDuJour(E.numero, E.reponses, E.duels.length, adresse);
       var secours = function () {
         $("pom-secours").hidden = false;
         var zone = $("pom-texte-partage");
@@ -679,7 +661,6 @@
 
     $("pom-cote-a").addEventListener("click", function () { choisir("a"); });
     $("pom-cote-b").addEventListener("click", function () { choisir("b"); });
-    $("pom-sur").addEventListener("click", basculerSur);
     $("pom-partager").addEventListener("click", partager);
     $("pom-mort").addEventListener("click", lancerMortSubite);
     $("pom-retour").addEventListener("click", function () { ouvrirJour(); haut(); });
@@ -699,7 +680,6 @@
       if (tag === "TEXTAREA" || tag === "INPUT") return;
       if (e.key === "ArrowLeft") { e.preventDefault(); choisir("a"); }
       else if (e.key === "ArrowRight") { e.preventDefault(); choisir("b"); }
-      else if (e.key === "s" || e.key === "S") { e.preventDefault(); basculerSur(); }
     });
 
     charger();
