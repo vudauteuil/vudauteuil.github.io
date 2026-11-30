@@ -228,6 +228,13 @@ def main() -> int:
                 erreurs.append(f"Marqueur Wysistat présent sur certaines pages seulement (ex. : {f.relative_to(SITE)})")
                 break
 
+    # La newsletter : si le site propose l'inscription, les mentions légales en parlent.
+    if accueil.is_file() and mentions.is_file():
+        inscription = 'class="newsletter"' in texte(accueil)
+        print("Newsletter :", "inscription ouverte" if inscription else "pas encore de lien d'inscription")
+        if inscription and 'id="newsletter"' not in texte(mentions):
+            erreurs.append("La newsletter est proposée, mais les mentions légales n'en parlent pas")
+
     flux = SITE / "feed.xml"
     if flux.is_file():
         print("Flux RSS, auteur :", re.findall(r"<author>\s*<name>([^<]*)</name>", texte(flux))[:1])
