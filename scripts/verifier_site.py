@@ -234,6 +234,12 @@ def main() -> int:
         print("Newsletter :", "inscription ouverte" if inscription else "pas encore de lien d'inscription")
         if inscription and 'id="newsletter"' not in texte(mentions):
             erreurs.append("La newsletter est proposée, mais les mentions légales n'en parlent pas")
+        if inscription:
+            acc = texte(accueil)
+            if 'class="inscription"' not in acc or 'name="EMAIL"' not in acc or "sibforms.com/serve/" not in acc:
+                erreurs.append("Le formulaire d'inscription Brevo est absent ou incomplet sur l'accueil")
+            if "sibforms.com/forms" in acc or "sibforms.com/forms/end-form" in acc:
+                erreurs.append("Un script ou une feuille de style Brevo est chargé sur le site")
 
     flux = SITE / "feed.xml"
     if flux.is_file():
