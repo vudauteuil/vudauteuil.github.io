@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
   {%- comment -%}
     L'icône du site (onglets, favoris, résultats Google) : « Vd'A »,
     l'apostrophe en bande Hechter. Google lit l'icône PNG ou ICO
@@ -86,6 +89,9 @@
       </nav>
     </div>
   </footer>
+  {%- if nl != "" %}
+  <script src="{{ '/assets/js/inscription.js' | relative_url }}" defer></script>
+  {%- endif %}
   {% include wysistat.html %}
 </body>
 </html>
