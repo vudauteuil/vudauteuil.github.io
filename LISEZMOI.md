@@ -108,6 +108,8 @@ Quand la banque est vidée, elle recommence au début : le jeu ne s'arrête jama
 
 **La newsletter** : crée-la sur un service de newsletter, puis colle le lien d'inscription dans **Réglages du site**. Le bloc « Le coup de sifflet final, dans ta boîte » et le lien du menu apparaissent alors automatiquement.
 
+**La mesure d'audience (Wysistat)** : dans **Réglages du site**, champ « Mesure d'audience : nom du compte Wysistat ». Colle le nom de ton compte, c'est-à-dire le mot entre apostrophes après `_setNom` dans le marqueur Wysistat pour site web. Le marqueur se pose alors sur toutes les pages, et les mentions légales décrivent la mesure avec le module qui permet de la refuser. Vide le champ pour tout arrêter : les mentions légales l'indiquent alors d'elles-mêmes. N'ajoute jamais d'adresse e-mail ni d'identifiant de visiteur au marqueur : c'est ce qui le dispense de bandeau de cookies.
+
 **Changer le nom ou le logo** : dans **Réglages du site**, champs « Logo, début » et « Logo, fin ». Le nom technique du site est dans `_config.yml`, ligne `title`.
 
 **Changer les couleurs** : en haut du fichier `assets/css/style.css`.

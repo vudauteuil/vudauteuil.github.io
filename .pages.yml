@@ -130,6 +130,10 @@ content:
       - name: mention_independance
         label: Mention en pied de page
         type: text
+      - name: wysistat_compte
+        label: "Mesure d'audience : nom du compte Wysistat"
+        type: string
+        description: "Le mot entre apostrophes après _setNom, dans le marqueur Wysistat pour site web. Rempli, il active la mesure sur toutes les pages et le paragraphe des mentions légales. Vide, la mesure s'arrête et les mentions légales le disent."
 
   - name: epopee
     label: L'épopée

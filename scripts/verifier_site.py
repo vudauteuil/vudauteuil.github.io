@@ -30,6 +30,7 @@ ESSENTIELS = [
     "rouge-et-bleu/index.html",
     "assets/js/rouge-et-bleu.js",
     "plus-ou-moins/index.html",
+    "mentions-legales/index.html",
     "assets/partage/vu-dauteuil.png",
     "favicon.ico",
     "assets/icones/favicon.svg",
@@ -206,6 +207,26 @@ def main() -> int:
                 erreurs.append(f"L'accueil ne renvoie pas vers la page {rubrique}")
         liens = re.findall(r'<a class="billet-lien" href="(/[a-z-]+/)">([^<]+)</a>', corps)
         print("Accueil, liens vers les pages :", " · ".join(f"{html.unescape(t).strip()} ({u})" for u, t in liens))
+
+    # La mesure d'audience : marqueur Wysistat et mentions légales vont ensemble.
+    mentions = SITE / "mentions-legales" / "index.html"
+    if accueil.is_file() and mentions.is_file():
+        marqueur = "wysistat.com/ws.jsa" in texte(accueil)
+        ml = texte(mentions)
+        opposition = "wysistat.com/opt-out/verification.html" in ml
+        compte = re.search(r"_setNom', \"([^\"]*)\"", texte(accueil))
+        print("Mesure d'audience :", f"Wysistat, compte {compte.group(1)}" if compte else ("Wysistat" if marqueur else "désactivée"))
+        if 'id="mesure-audience"' not in ml:
+            erreurs.append("Les mentions légales n'ont pas de paragraphe « Mesure d'audience »")
+        if marqueur and not opposition:
+            erreurs.append("Le marqueur Wysistat est posé, mais les mentions légales n'ont pas le module d'opposition")
+        if opposition and not marqueur:
+            erreurs.append("Les mentions légales annoncent Wysistat, mais le marqueur n'est pas posé")
+        # Seules les pages du site comptent (pas la page de renvoi de l'ancien jeu).
+        for f in sorted(SITE.rglob("*.html")):
+            if 'id="contenu"' in texte(f) and ("wysistat.com/ws.jsa" in texte(f)) != marqueur:
+                erreurs.append(f"Marqueur Wysistat présent sur certaines pages seulement (ex. : {f.relative_to(SITE)})")
+                break
 
     flux = SITE / "feed.xml"
     if flux.is_file():

@@ -1,0 +1,18 @@
+{%- comment -%}
+  Paragraphe « Mesure d'audience » des mentions légales, ajouté sous le texte
+  de la page. Il suit le réglage Wysistat (Pages CMS > Réglages du site) :
+  rempli, il décrit la mesure et propose le module d'opposition de Wysistat ;
+  vide, il indique que le site ne mesure pas son audience.
+  Textes repris du guide de configuration remis par Wysistat à la CNIL.
+{%- endcomment -%}
+{%- assign compte_wysistat = site.data.reglages.wysistat_compte | default: "" | strip -%}
+<h2 id="mesure-audience">Mesure d'audience</h2>
+{%- if compte_wysistat != "" %}
+<p>Ce site mesure son audience avec Wysistat, une solution française exemptée de consentement. Elle compte les pages vues, les visites et la fréquence de retour, de façon anonyme, et ne sert à rien d'autre.</p>
+<p>Elle dépose un seul cookie, nommé « Wysistat », propre à ce site et valable un mois. La fin de votre adresse IP est effacée avant tout enregistrement : une visite ne peut être située qu'au niveau du département. Les données sont hébergées en France, et les données brutes sont effacées au bout de quatre mois.</p>
+<p>Vous pouvez refuser d'être compté et demander la suppression de vos données avec le module ci-dessous.</p>
+<iframe class="opposition-audience" src="https://www.wysistat.com/opt-out/verification.html" title="Refuser la mesure d'audience Wysistat" width="200" height="75" loading="lazy"></iframe>
+<p class="opposition-secours">Si le module ne s'affiche pas, ouvrez <a href="https://www.wysistat.com/opt-out/verification.html">la page d'opposition de Wysistat</a>.</p>
+{%- else %}
+<p>Ce site ne mesure pas son audience et ne dépose aucun cookie.</p>
+{%- endif %}

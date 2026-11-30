@@ -6,6 +6,14 @@ layout: default
     <h1 class="page-titre">{{ page.title }}</h1>
     <div class="page-corps">
       {{ content }}
+      {%- comment -%}
+        Les mentions légales reçoivent le paragraphe « Mesure d'audience »,
+        qui suit le réglage Wysistat. Il est ajouté ici, hors du texte modifiable
+        dans Pages CMS, pour ne jamais se désynchroniser du marqueur.
+      {%- endcomment -%}
+      {%- if page.url == '/mentions-legales/' %}
+      {% include mesure_audience.html %}
+      {%- endif %}
     </div>
   </div>
 </article>
