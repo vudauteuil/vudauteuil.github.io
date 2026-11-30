@@ -13,6 +13,7 @@ Utilisation manuelle (pour tester) :
     python scripts/images_partage.py            # fabrique les images
     python scripts/images_partage.py --injecter # et les déclare dans les brèves
     python scripts/images_partage.py --generale # refait l'image générale
+    python scripts/images_partage.py --logo-email # refait le logo de l'e-mail
 
 L'option --injecter ajoute une ligne « image: » en tête de chaque brève.
 Elle ne sert que sur GitHub, au moment de construire le site : ces
@@ -313,6 +314,21 @@ def image_generale(nom_logo: str, slogan: str) -> Image.Image:
     return img
 
 
+def logo_email(nom_logo: str) -> Image.Image:
+    """Le logo en tête des e-mails (confirmation d'inscription), sur fond nuit.
+
+    Dessiné en double taille pour les écrans haute définition : l'e-mail
+    l'affiche sur 260 px de large.
+    """
+    taille = 96
+    f = anton(taille)
+    largeur = round(f.getlength(nom_logo) + taille * (0.18 + 0.42))
+    haut, bas = round(taille * 0.86), round(taille * 0.08)
+    img = Image.new("RGB", (largeur + 8, haut + bas + 8), NUIT)
+    logo(ImageDraw.Draw(img), 4, 4 + haut, taille, nom_logo)
+    return img
+
+
 def lire_breve(chemin: Path):
     texte = chemin.read_text(encoding="utf-8")
     m = re.match(r"^---\s*\n(.*?)\n---\s*(\n|$)", texte, re.S)
@@ -345,6 +361,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--injecter", action="store_true", help="déclare chaque image dans sa brève")
     parser.add_argument("--generale", action="store_true", help="refait aussi l'image générale")
+    parser.add_argument("--logo-email", action="store_true", help="refait seulement le logo des e-mails")
     args = parser.parse_args()
 
     reglages = yaml.safe_load(REGLAGES.read_text(encoding="utf-8")) or {}
@@ -353,6 +370,13 @@ def main() -> int:
     ) or "VU D'AUTEUIL"
     signature = texte_simple(reglages.get("signature"))
     SORTIE.mkdir(parents=True, exist_ok=True)
+
+    if args.generale or args.logo_email:
+        (RACINE / "assets" / "email").mkdir(parents=True, exist_ok=True)
+        logo_email(nom_logo).save(RACINE / "assets" / "email" / "logo.png", optimize=True)
+        print("Logo des e-mails : assets/email/logo.png")
+        if args.logo_email:
+            return 0
 
     if args.generale:
         image_generale(nom_logo, texte_simple(reglages.get("slogan")) or "Brèves de tribune").save(

@@ -1,0 +1,40 @@
+---
+layout: default
+title: Bienvenue au virage
+description: "Inscription validée : chaque brève de Vu d'Auteuil arrive désormais par e-mail, le soir du match ou au réveil."
+permalink: /bienvenue/
+sitemap: false
+noindex: true
+---
+{%- comment -%}
+  Page affichée après le clic sur le lien de l'e-mail de confirmation.
+  Dans Brevo : Formulaires > formulaire d'inscription > Double confirmation >
+  URL de redirection : https://vudauteuil.fr/bienvenue/
+  Absente du plan du site et non indexée par les moteurs de recherche.
+{%- endcomment -%}
+{%- assign derniere = site.posts.first -%}
+<section class="bienvenue" aria-labelledby="bienvenue-titre">
+  <div class="conteneur">
+    <p class="etiquette">Inscription validée</p>
+    <h1 id="bienvenue-titre" class="bienvenue-titre">Bienvenue au virage</h1>
+    <p class="bienvenue-intro">C'est signé. Après chaque match, la brève t'attend dans ta boîte, le soir même ou au réveil quand la nuit a été longue.</p>
+  </div>
+</section>
+
+{%- if derniere %}
+<section class="section--papier bienvenue-suite" aria-labelledby="bienvenue-derniere">
+  <div class="conteneur">
+    <div class="une-texte">
+      <p class="rubrique"><span class="pastille">En attendant</span> Brève n°{{ site.posts.size }} · {{ derniere.competition }}{% if derniere.journee %}, {{ derniere.journee }}{% endif %}</p>
+      <h2 id="bienvenue-derniere" class="une-titre"><a href="{{ derniere.url | relative_url }}">{{ derniere.title }}</a></h2>
+      {%- if derniere.chapeau %}
+      <p class="une-chapeau">{{ derniere.chapeau }}</p>
+      {%- endif %}
+      <div class="actions">
+        <a class="bouton bouton--rouge" href="{{ derniere.url | relative_url }}">Lire la brève <span aria-hidden="true">→</span></a>
+        <a class="billet-lien" href="{{ '/breves/' | relative_url }}">Toutes les brèves →</a>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}

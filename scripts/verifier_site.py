@@ -29,6 +29,8 @@ ESSENTIELS = [
     "premiere-fois-au-virage/index.html",
     "rouge-et-bleu/index.html",
     "assets/js/rouge-et-bleu.js",
+    "assets/js/inscription.js",
+    "assets/email/logo.png",
     "plus-ou-moins/index.html",
     "mentions-legales/index.html",
     "assets/partage/vu-dauteuil.png",
@@ -243,6 +245,21 @@ def main() -> int:
                     erreurs.append(f"Le formulaire d'inscription Brevo est absent ou incomplet sur {nom}")
             if "sibforms.com/forms" in acc or "sibforms.com/forms/end-form" in acc:
                 erreurs.append("Un script ou une feuille de style Brevo est chargé sur le site")
+            # Le lecteur reste sur le site : envoi en arrière-plan, puis page Bienvenue.
+            if "/assets/js/inscription.js" not in acc:
+                erreurs.append("Le script d'inscription (assets/js/inscription.js) n'est pas chargé sur l'accueil")
+            bienvenue = SITE / "bienvenue" / "index.html"
+            if not bienvenue.is_file():
+                erreurs.append("La page /bienvenue/ (après confirmation de l'inscription) est absente")
+            else:
+                bv = texte(bienvenue)
+                titre = re.search(r"<h1[^>]*>(.*?)</h1>", bv, flags=re.S)
+                print("Page /bienvenue/ :", html.unescape(re.sub(r"<[^>]+>", "", titre.group(1))).strip() if titre else "(sans titre)")
+                if '<meta name="robots" content="noindex">' not in bv:
+                    erreurs.append("La page /bienvenue/ devrait être exclue des moteurs de recherche (noindex)")
+                plan_site = SITE / "sitemap.xml"
+                if plan_site.is_file() and "/bienvenue/" in texte(plan_site):
+                    erreurs.append("La page /bienvenue/ ne doit pas figurer dans le plan du site")
 
     flux = SITE / "feed.xml"
     if flux.is_file():
