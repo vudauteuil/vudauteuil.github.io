@@ -91,13 +91,13 @@ title: Accueil
 </section>
 
 {%- if nl != "" %}
-<section class="newsletter" aria-labelledby="newsletter-titre">
+<section class="newsletter" id="newsletter" aria-labelledby="newsletter-titre">
   <div class="conteneur newsletter-inner">
     <div>
       <h2 id="newsletter-titre">Le coup de sifflet final, dans ta boîte</h2>
       <p>Une brève après chaque match, le soir même ou au réveil. Rien d'autre.</p>
     </div>
-    <a class="bouton" href="{{ nl }}">S'abonner</a>
+    {% include inscription.html id="inscription-accueil" %}
   </div>
 </section>
 {%- endif %}

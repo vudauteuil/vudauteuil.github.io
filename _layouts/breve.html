@@ -58,10 +58,10 @@ layout: default
     {%- assign s_nl = r.newsletter_lien | default: "" %}
     <aside class="suivre" aria-labelledby="suivre-titre">
       <h2 id="suivre-titre">Ne ratez pas le prochain numéro</h2>
+      {%- if s_nl != "" %}
+      {% include inscription.html id="inscription-breve" bouton="rouge" %}
+      {%- endif %}
       <div class="suivre-liens">
-        {%- if s_nl != "" %}
-        <a class="bouton bouton--rouge" href="{{ s_nl }}">La newsletter</a>
-        {%- endif %}
         {%- if s_insta != "" %}
         <a class="bouton" href="{{ s_insta }}" rel="me">Instagram</a>
         {%- endif %}

@@ -1,0 +1,34 @@
+---
+layout: default
+title: La newsletter de Vu d'Auteuil
+description: "Recevez chaque brève de Vu d'Auteuil par e-mail, le soir du match ou au réveil. Gratuit, sans publicité, désinscription en un clic."
+permalink: /newsletter/
+---
+{%- comment -%}
+  Page « Newsletter » du menu. Le formulaire vient de _includes/inscription.html
+  et n'apparaît que si le lien d'inscription est rempli dans
+  Pages CMS > Réglages du site.
+{%- endcomment -%}
+{%- assign lien_nl_page = site.data.reglages.newsletter_lien | default: "" | strip -%}
+<section id="newsletter-page" class="section section--blanc section--page" aria-labelledby="newsletter-page-titre">
+  <div class="conteneur">
+    <div class="section-tete">
+      <p class="etiquette">Newsletter</p>
+      <h1 id="newsletter-page-titre" class="section-titre">Ne ratez pas le prochain numéro</h1>
+      <p class="section-intro">Une brève après chaque match, le soir même ou au réveil. Rien d'autre.</p>
+    </div>
+    {%- if lien_nl_page != "" %}
+    <div class="newsletter-encart">
+      {% include inscription.html id="inscription-page" bouton="rouge" %}
+    </div>
+    <ul class="newsletter-promesses">
+      <li>Gratuit, sans publicité.</li>
+      <li>Un e-mail par brève publiée, rien de plus.</li>
+      <li>Aucun suivi des ouvertures ni des clics.</li>
+      <li>Désinscription en un clic, en bas de chaque e-mail.</li>
+    </ul>
+    {%- else %}
+    <p class="section-intro">Prochainement.</p>
+    {%- endif %}
+  </div>
+</section>

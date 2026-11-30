@@ -44,7 +44,7 @@
         <li><a href="{{ '/premiere-fois-au-virage/' | relative_url }}"{% if u == '/premiere-fois-au-virage/' %} aria-current="page"{% endif %}>Première fois</a></li>
         <li><a href="{{ '/rouge-et-bleu/' | relative_url }}"{% if u == '/rouge-et-bleu/' %} aria-current="page"{% endif %}>Le jeu</a></li>
         {%- if nl != "" %}
-        <li><a href="{{ nl }}">Newsletter</a></li>
+        <li><a href="{{ '/newsletter/' | relative_url }}"{% if u == '/newsletter/' %} aria-current="page"{% endif %}>Newsletter</a></li>
         {%- endif %}
       </ul>
     </nav>

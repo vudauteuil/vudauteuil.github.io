@@ -1,0 +1,26 @@
+{%- comment -%}
+  Formulaire d'inscription aux brèves (Brevo, version « HTML simple »).
+  Aucun script ni aucune feuille de style de Brevo n'est chargé sur le site :
+  le formulaire envoie seulement l'adresse à Brevo, qui affiche sa page de
+  confirmation puis envoie l'e-mail de double confirmation.
+  Il n'apparaît que si le lien d'inscription est rempli dans
+  Pages CMS > Réglages du site.
+  Paramètres : id (unique dans la page), bouton ("rouge" pour un bouton rouge).
+{%- endcomment -%}
+{%- assign lien_inscription = site.data.reglages.newsletter_lien | default: "" | strip -%}
+{%- if lien_inscription != "" -%}
+{%- assign id_inscription = include.id | default: "inscription" -%}
+<form class="inscription" method="post" action="{{ lien_inscription }}">
+  <label class="inscription-label" for="{{ id_inscription }}-email">Adresse e-mail</label>
+  <div class="inscription-ligne">
+    <input class="inscription-champ" type="email" id="{{ id_inscription }}-email" name="EMAIL" required autocomplete="email" placeholder="prenom@exemple.fr">
+    <button class="bouton{% if include.bouton == 'rouge' %} bouton--rouge{% endif %} inscription-bouton" type="submit">S'inscrire</button>
+  </div>
+  <div class="inscription-piege" aria-hidden="true">
+    <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off">
+  </div>
+  <input type="hidden" name="locale" value="fr">
+  <input type="hidden" name="html_type" value="simple">
+  <p class="inscription-note">Un e-mail de confirmation suit l'inscription. Désinscription en un clic. <a href="{{ '/mentions-legales/#newsletter' | relative_url }}">Données personnelles</a></p>
+</form>
+{%- endif -%}

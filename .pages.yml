@@ -117,7 +117,7 @@ content:
       - name: newsletter_lien
         label: Lien d'inscription à la newsletter
         type: string
-        description: "Laisse vide tant que tu n'as pas de newsletter : le bloc reste caché."
+        description: "Le lien de partage du formulaire Brevo « Inscription aux brèves ». Il fait apparaître le champ e-mail sur l'accueil et sous chaque brève, le lien du menu et le paragraphe des mentions légales. Vide : tout disparaît."
       - name: instagram
         label: Lien Instagram
         type: string
