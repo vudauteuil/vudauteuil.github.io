@@ -383,7 +383,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #FFC845; outline-offs
 @keyframes merci-entree { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .merci .merci-titre { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-family: var(--etiquette); font-weight: 700; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; }
 .merci-titre::before { content: ""; flex: 0 0 28px; height: 2px; background: currentColor; }
-.merci .merci-texte { margin: 0 0 24px; max-width: 40ch; font-size: 20px; line-height: 1.45; }
+.merci .merci-texte { margin: 0 0 24px; font-size: 20px; line-height: 1.45; }
 .merci-texte strong { font-weight: 600; overflow-wrap: anywhere; }
 .merci .merci-note { margin: 18px 0 0; }
 .merci-retour { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
