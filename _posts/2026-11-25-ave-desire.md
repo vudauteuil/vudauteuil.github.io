@@ -8,11 +8,13 @@ adversaire: AS Rome
 domicile: true
 buts_psg: 2
 buts_adversaire: 2
-buteurs: Mario Hermoso (5e), Illia Zabarnyi (32e), Ousmane Dembélé (62e, sp),
-  Donyell Malen (78e, sp)
+buteurs: >-
+  Mario Hermoso (5e), Illia Zabarnyi (32e), Ousmane Dembélé (62e, sp), Donyell
+  Malen (78e, sp)
 stade: Parc des Princes
-chapeau: "Désiré en tribune, des gladiateurs au-dessus du virage : Paris a mené,
-  a poussé jusqu'au bout, et Rome s'en tire grâce à la VAR."
+chapeau: >-
+  Désiré en tribune, des gladiateurs au-dessus du virage : Paris a mené, a
+  poussé jusqu'au bout, et Rome s'en tire grâce à la VAR.
 photo: /assets/images/tifo-gladiateurs-psg-rome.jpg
 legende: Les gladiateurs du Virage Auteuil, avant le coup d'envoi de PSG-Rome.
 note_tribune: 8
@@ -25,7 +27,7 @@ Selon nos informations, la tribune affichait plus que complet : elle était surb
 
 Puis le rideau s'est levé sur l'arène. Le [tifo](/lexique/#tifo) mettait en scène deux gladiateurs géants, dressés au-dessus d'une mer de [drapeaux](/lexique/#drapeau) : bleus en [Auteuil Bleu](/lexique/#auteuil-bleu), rouges en [Auteuil Rouge](/lexique/#auteuil-rouge). Celui de Paris se tenait debout, lance au poing et bouclier fleurdelisé. Celui de Rome s'inclinait devant lui. Le scénario était écrit d'avance. Sur la [banderole](/lexique/#bache) : « Gagnez pour Désiré, le Virage avec toi ». Désiré était là, en tribune, avant de partir se faire opérer : le message lui a été remis en main propre, escorté par les chants à son nom.
 
-« Tous ensemble on chantera », a promis le virage au coup d'envoi. Mario Hermoso a préféré marquer (5e), sur un ballon perdu par Akliouche. Les drapeaux étaient encore en l'air. Le moral, un peu moins.
+« Tous ensemble on chantera », a promis le virage au coup d'envoi. Mario Hermoso a préféré marquer (5e), sur un ballon perdu par Akliouche. Les drapeaux étaient encore en l'air. Le moral, un peu moins. Ce nouveau maillot n'arrange rien. Il est laid, et ce même depuis le virage.
 
 Sur le terrain, Paris menait l'opération avec une équipe de doublures : Akliouche, Ferran Torres, Mayulu. Agent dormant de la cellule offensive, Ferran Torres n'a pas été réactivé de la soirée. La Roma marquait à la culotte sur tout le terrain et freinait chaque élan, sous le regard bienveillant de M. Nyberg, arbitre suédois d'une grande discrétion.
 
