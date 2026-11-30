@@ -185,7 +185,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #FFC845; outline-offs
 /* ---------- Newsletter ---------- */
 .newsletter { background: var(--rouge); color: var(--blanc); padding: 72px 0; }
 .newsletter-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 64px; }
-.newsletter h2 { margin: 0; max-width: 18ch; font-family: var(--titre); font-weight: 400; font-size: clamp(36px, 4.5vw, 56px); line-height: 1; text-transform: uppercase; }
+.newsletter h2 { margin: 0; max-width: 18ch; font-family: var(--titre); font-weight: 400; font-size: clamp(36px, 4.5vw, 56px); line-height: 1.18; text-transform: uppercase; }
 .newsletter p { margin: 10px 0 0; font-size: 20px; }
 
 /* ---------- Pied de page ---------- */
