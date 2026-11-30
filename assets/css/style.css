@@ -397,6 +397,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #FFC845; outline-offs
 .bienvenue-suite { padding: 56px 0 96px; }
 .bienvenue-suite .une-texte { max-width: 820px; }
 .bienvenue-suite .une-titre { font-size: clamp(44px, 6vw, 80px); }
+.bienvenue-suite .billet-lien { margin-top: 0; padding-top: 0; border-top: 0; }
 @media (max-width: 600px) {
   .bienvenue { padding: 48px 0 56px; }
   .bienvenue-intro { font-size: 20px; }
