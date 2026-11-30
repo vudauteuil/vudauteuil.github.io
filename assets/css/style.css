@@ -365,6 +365,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #FFC845; outline-offs
 .inscription-piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .inscription-note, .newsletter .inscription-note { margin: 10px 0 0; font-size: 15px; line-height: 1.4; }
 .inscription-note a { color: inherit; }
+.newsletter-encart { max-width: 720px; margin-top: 8px; padding: 28px 32px; background: var(--nuit); color: var(--blanc); border-top: 4px solid var(--rouge); }
+.newsletter-encart .inscription { max-width: none; }
+.newsletter-encart .inscription-note { color: var(--texte-nuit); }
+.newsletter-promesses { max-width: 720px; margin: 24px 0 0; padding-left: 1.2em; font-size: 18px; }
+.newsletter-promesses li { margin: 6px 0; }
 .suivre .inscription { flex: 1 1 100%; max-width: 640px; }
 .suivre .inscription-champ { min-height: 48px; }
 .suivre .inscription-note { color: var(--texte-nuit); }

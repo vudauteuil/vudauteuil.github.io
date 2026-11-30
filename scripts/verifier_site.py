@@ -46,6 +46,7 @@ MENU = [
     "/chants/",
     "/premiere-fois-au-virage/",
     "/rouge-et-bleu/",
+    "/newsletter/",
 ]
 
 
@@ -236,8 +237,10 @@ def main() -> int:
             erreurs.append("La newsletter est proposée, mais les mentions légales n'en parlent pas")
         if inscription:
             acc = texte(accueil)
-            if 'class="inscription"' not in acc or 'name="EMAIL"' not in acc or "sibforms.com/serve/" not in acc:
-                erreurs.append("Le formulaire d'inscription Brevo est absent ou incomplet sur l'accueil")
+            for nom, f in (("l'accueil", accueil), ("la page Newsletter", SITE / "newsletter" / "index.html")):
+                contenu = texte(f) if f.is_file() else ""
+                if 'class="inscription"' not in contenu or 'name="EMAIL"' not in contenu or "sibforms.com/serve/" not in contenu:
+                    erreurs.append(f"Le formulaire d'inscription Brevo est absent ou incomplet sur {nom}")
             if "sibforms.com/forms" in acc or "sibforms.com/forms/end-form" in acc:
                 erreurs.append("Un script ou une feuille de style Brevo est chargé sur le site")
 
