@@ -1,0 +1,13 @@
+{%- comment -%}
+  Paragraphe « Newsletter » des mentions légales. Il n'apparaît que si le lien
+  d'inscription est rempli dans Pages CMS > Réglages du site.
+  Il suppose le réglage Brevo « consentement au suivi par pixel par contact »
+  activé, avec « Non » pour les contacts au consentement inconnu.
+{%- endcomment -%}
+{%- assign lien_nl = site.data.reglages.newsletter_lien | default: "" | strip -%}
+{%- assign courriel_nl = site.data.reglages.email_contact | default: "" | strip -%}
+{%- if lien_nl != "" %}
+<h2 id="newsletter">Newsletter</h2>
+<p>Si vous vous inscrivez à la newsletter, votre adresse e-mail sert uniquement à vous envoyer les brèves. Elle est confiée à Brevo, une société française dont les serveurs sont situés dans l'Union européenne. Votre inscription n'est validée qu'après un clic sur le lien de confirmation reçu par e-mail.</p>
+<p>Les e-mails ne contiennent pas de pixel mesurant leur ouverture. Vous pouvez vous désinscrire à tout moment avec le lien présent en bas de chaque e-mail{% if courriel_nl != "" %}, et demander la suppression de vos données en écrivant à <a href="mailto:{{ courriel_nl }}">{{ courriel_nl }}</a>{% endif %}.</p>
+{%- endif %}

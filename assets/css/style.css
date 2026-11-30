@@ -247,6 +247,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #FFC845; outline-offs
 .page-corps { font-size: 20px; line-height: 1.65; }
 .page-corps h2 { margin: 36px 0 10px; font-family: var(--etiquette); font-weight: 700; font-size: 22px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rouge); }
 .page-corps p { margin: 0 0 18px; }
+.page-corps .opposition-audience { display: block; border: 0; margin: 0 0 12px; background: #fff; }
+.page-corps .opposition-secours { font-size: 16px; }
 
 /* ---------- Tablette ---------- */
 @media (max-width: 980px) {

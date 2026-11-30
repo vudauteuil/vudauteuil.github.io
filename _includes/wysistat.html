@@ -1,0 +1,22 @@
+{%- comment -%}
+  Mesure d'audience Wysistat (solution française, exemptée de consentement).
+  Le marqueur n'est posé que si le nom du compte est rempli dans
+  Pages CMS > Réglages du site. Ne jamais y ajouter de donnée personnelle
+  (adresse e-mail, identifiant) : l'exemption de consentement l'interdit.
+  Les mentions légales s'adaptent toutes seules : voir _includes/mesure_audience.html.
+{%- endcomment -%}
+{%- assign compte_wysistat = site.data.reglages.wysistat_compte | default: "" | strip -%}
+{%- if compte_wysistat != "" %}
+<script>
+  var _wsq = _wsq || [];
+  _wsq.push(['_setNom', {{ compte_wysistat | jsonify }}]);
+  _wsq.push(['_wysistat']);
+  (function () {
+    var ws = document.createElement('script');
+    ws.async = true;
+    ws.src = 'https://www.wysistat.com/ws.jsa';
+    var s = document.getElementsByTagName('script')[0] || document.body;
+    s.parentNode.insertBefore(ws, s);
+  })();
+</script>
+{%- endif %}
