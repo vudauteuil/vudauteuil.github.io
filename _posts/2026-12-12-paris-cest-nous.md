@@ -13,7 +13,7 @@ stade: Parc des Princes
 chapeau: >-
   Thiago Silva rendu à son virage, une voile tombée des hauteurs et deux buts
   au pied d'Auteuil : le derby n'a jamais quitté la maison.
-photo: /assets/images/tifo-thiago-silva-tribune-paris.jpg
+photo: /assets/images/tifo-thiago-silva-obrigado.jpg
 legende: Le tifo en hommage à Thiago Silva en tribune Paris, vu du Virage Auteuil.
 note_tribune: 6
 note_terrain: 7
