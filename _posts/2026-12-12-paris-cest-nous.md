@@ -19,6 +19,8 @@ note_tribune: 6
 note_terrain: 7
 homme_du_soir: Warren Zaïre-Emery
 ---
+Reprise de service. Face à Lorient, la commission de discipline de la Ligue avait mis le virage sous scellés : sans tribune, pas de brève.
+
 Selon nos informations, l'agent Silva, 42 ans, toujours en service actif à Fluminense où il vient de rempiler pour une saison, avait obtenu une permission pour le derby. Six ans et demi après un départ à huis clos, le Parc lui devait une soirée. L'ordre de mission est tombé au [mégaphone](/lexique/#megaphone), de la bouche du [capo](/lexique/#capo) : faire honneur à Thiago Silva, « lui faire ressentir ce qu'on a au plus profond de notre cœur ».
 
 Consigne exécutée. Les « Thiago » ont fusé de tous les étages, son nom est revenu en boucle, et l'un de nos chants s'est même rhabillé pour l'occasion, le temps de lui jurer que, où qu'il soit, Paris serait là, avec lui et pour la vie. En tribune Paris, un Thiago géant s'est déployé, lancé dans une glissade à genoux, la tête renversée dans un cri, pendant que les panneaux du stade faisaient défiler son nom. Le CUP avait déployé ses [banderoles](/lexique/#bache) : « Thiago et Paris, c'est pour la vie », puis « Un capitaine, une mentalité, un respect, obrigado ». Il s'était lui-même déclaré supporter pour la vie et Auteuil l'a pris au mot. Trois cent quinze matchs, vingt-trois trophées : à ce niveau, une ovation n'est plus une politesse, c'est une dette qu'on rembourse.
