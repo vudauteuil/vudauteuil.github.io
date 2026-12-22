@@ -19,7 +19,6 @@ ESSENTIELS = [
     "index.html",
     "sitemap.xml",
     "robots.txt",
-    "feed.xml",
     "breves/index.html",
     "epopee/index.html",
     "barometre/index.html",
@@ -261,9 +260,9 @@ def main() -> int:
                 if plan_site.is_file() and "/bienvenue/" in texte(plan_site):
                     erreurs.append("La page /bienvenue/ ne doit pas figurer dans le plan du site")
 
-    flux = SITE / "feed.xml"
-    if flux.is_file():
-        print("Flux RSS, auteur :", re.findall(r"<author>\s*<name>([^<]*)</name>", texte(flux))[:1])
+    # Le flux RSS a été retiré du site (décembre 2026) : il ne doit pas revenir.
+    if (SITE / "feed.xml").is_file():
+        erreurs.append("Le flux RSS a été retiré : feed.xml ne devrait plus exister")
     plan = SITE / "sitemap.xml"
     if plan.is_file():
         print("Plan du site :", " ".join(re.findall(r"<loc>([^<]+)</loc>", texte(plan))))

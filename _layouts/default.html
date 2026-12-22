@@ -19,7 +19,6 @@
   <meta name="theme-color" content="#0E1A33">
   <link rel="preload" href="{{ '/assets/fonts/anton-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  {% feed_meta %}
 </head>
 <body>
   {%- assign r = site.data.reglages -%}
@@ -73,7 +72,6 @@
         <a href="{{ '/a-propos/' | relative_url }}">À propos</a>
         <a href="{{ '/charte/' | relative_url }}">Charte éditoriale</a>
         <a href="{{ '/mentions-legales/' | relative_url }}">Mentions légales</a>
-        <a href="{{ '/feed.xml' | relative_url }}">Flux RSS</a>
         {%- assign courriel = r.email_contact | default: "" -%}
         {%- if courriel != "" %}
         <a href="mailto:{{ courriel }}">Nous écrire</a>
