@@ -76,7 +76,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #FFC845; outline-offs
 .une-grille--seule .une-titre { max-width: 14ch; }
 .une-grille--seule .une-chapeau { max-width: 44ch; }
 .une-texte { display: flex; flex-direction: column; gap: 20px; }
-.une-titre { margin: 0; font-family: var(--titre); font-weight: 400; font-size: clamp(56px, 8vw, 120px); line-height: 0.92; letter-spacing: 0.005em; text-transform: uppercase; color: var(--nuit); }
+.une-titre { margin: 0; font-family: var(--titre); font-weight: 400; font-size: clamp(56px, 8vw, 120px); line-height: 1.12; letter-spacing: 0.005em; text-transform: uppercase; color: var(--nuit); }
 .une-titre a { text-decoration: none; }
 .une-titre a:hover { color: var(--rouge); }
 .une-chapeau { margin: 0; max-width: 34ch; font-style: italic; font-size: 26px; line-height: 1.4; }
@@ -203,7 +203,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #FFC845; outline-offs
 .ariane { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin-bottom: 20px; font-family: var(--etiquette); font-weight: 600; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gris); }
 .ariane a { color: var(--gris); display: inline-flex; align-items: center; min-height: 44px; }
 .article-tete { display: flex; flex-direction: column; gap: 18px; padding-bottom: 28px; border-bottom: 3px solid var(--encre); }
-.article-titre { margin: 0; font-family: var(--titre); font-weight: 400; font-size: clamp(56px, 7.5vw, 104px); line-height: 0.92; text-transform: uppercase; color: var(--nuit); }
+.article-titre { margin: 0; font-family: var(--titre); font-weight: 400; font-size: clamp(56px, 7.5vw, 104px); line-height: 1.12; text-transform: uppercase; color: var(--nuit); }
 .chapeau { margin: 0; font-style: italic; font-size: 26px; line-height: 1.4; }
 .article .tableau { margin-top: 28px; grid-template-columns: minmax(0, 1fr); }
 .article .tableau-infos { flex-direction: row; flex-wrap: wrap; gap: 4px 20px; border-left: 0; border-top: 1px solid var(--filet-nuit); }
